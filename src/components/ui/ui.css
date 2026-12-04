@@ -2,21 +2,16 @@
    Drawn objects: wordmark, phone, NFC card, table stand.
    ===================================================== */
 
-/* ---------- Wordmark ---------- */
+/* ---------- Logo ---------- */
+/* Sized by the parent's font-size, so each spot sets one number. */
 .wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32em;
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  display: block;
+  width: auto;
+  height: 1.4em;
 }
 
-.wordmark svg {
-  width: 1.15em;
-  height: 1.15em;
-  flex: none;
+.wordmark--mark {
+  height: 1.2em;
 }
 
 /* ---------- Phone ---------- */
@@ -132,9 +127,8 @@
   position: absolute;
   right: 7.5cqw;
   bottom: 7cqw;
-  color: var(--color-paper);
-  font-size: 4.4cqw;
-  opacity: 0.85;
+  font-size: 7cqw;
+  opacity: 0.9;
 }
 
 /* ---------- Table stand ---------- */

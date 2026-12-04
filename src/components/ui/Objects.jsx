@@ -5,17 +5,28 @@
 import { useId, useMemo } from "react";
 import "./ui.css";
 
-/* ---------- Wordmark ---------- */
-export const Wordmark = ({ className = "" }) => (
-  <span className={`wordmark ${className}`}>
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="22" cy="32" r="8" fill="var(--color-coral)" />
-      <path d="M36 18a19 19 0 0 1 0 28" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-      <path d="M46 10a30 30 0 0 1 0 44" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" opacity="0.5" />
-    </svg>
-    haki
-  </span>
-);
+/* ---------- Logo ----------
+   The HAKI Connect logo (white, for dark grounds), from public/brand.
+   variant "lockup": H mark + "HAKI Connect" side by side (nav, footer).
+   variant "mark":   the H mark alone (small spots, e.g. the NFC card). */
+const logoFiles = {
+  lockup: { src: "/brand/haki-lockup-white.png", w: 963, h: 200 },
+  mark: { src: "/brand/haki-mark-white.png", w: 212, h: 160 },
+};
+
+export const Wordmark = ({ className = "", variant = "lockup", alt = "HAKI Connect" }) => {
+  const f = logoFiles[variant];
+  return (
+    <img
+      className={`wordmark wordmark--${variant} ${className}`}
+      src={f.src}
+      width={f.w}
+      height={f.h}
+      alt={alt}
+      decoding="async"
+    />
+  );
+};
 
 /* ---------- Contactless mark ---------- */
 export const TapMark = ({ className = "" }) => (
@@ -89,7 +100,7 @@ export const NfcCard = ({ person, className = "" }) => (
       <span className="nfc-card__name">{person.name}</span>
       <span className="nfc-card__co">{person.company}</span>
     </div>
-    <Wordmark className="nfc-card__brand" />
+    <Wordmark variant="mark" alt="" className="nfc-card__brand" />
     </div>
   </div>
 );

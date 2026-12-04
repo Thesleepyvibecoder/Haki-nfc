@@ -69,7 +69,7 @@ export const Footer = () => {
     <footer className="footer">
       <div className="wrap footer__grid">
         <div>
-          <a href="#top" className="footer__brand" aria-label="Haki, back to top">
+          <a href="#top" className="footer__brand" aria-label="HAKI Connect, back to top">
             <Wordmark />
           </a>
           <p className="footer__line">Tap-to-open business cards and table pages.</p>
@@ -92,7 +92,7 @@ export const Footer = () => {
           )}
         </ul>
       </div>
-      <p className="wrap footer__legal">© {year} Haki. Made in India.</p>
+      <p className="wrap footer__legal">© {year} HAKI Connect. Made in India.</p>
     </footer>
   );
 };

@@ -38,7 +38,7 @@ const Navbar = () => {
   return (
     <header className={`nav ${scrolled || open ? "is-solid" : ""}`}>
       <nav className="nav__inner" aria-label="Main">
-        <a href="#top" className="nav__brand" onClick={close} aria-label="Haki, back to top">
+        <a href="#top" className="nav__brand" onClick={close} aria-label="HAKI Connect, back to top">
           <Wordmark />
         </a>
 
