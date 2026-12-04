@@ -16,10 +16,10 @@ export const navLinks = [
  * whatsapp: international format, digits only, e.g. "919800000000".
  */
 export const contactLinks = {
-  whatsapp: "",
-  phone: "",
+  whatsapp: "918010677844",
+  phone: "+91 80106 77844",
   email: "",
-  instagram: "",
+  instagram: "https://www.instagram.com/haki.connect/",
 };
 
 /* Optional: a public Haki card visitors can open, e.g. a customer's page
@@ -31,7 +31,8 @@ export const whatsappHref = (message = "") =>
     ? `https://wa.me/${contactLinks.whatsapp}${message ? `?text=${encodeURIComponent(message)}` : ""}`
     : "#contact";
 
-export const phoneHref = () => (contactLinks.phone ? `tel:${contactLinks.phone}` : "#contact");
+export const phoneHref = () =>
+  contactLinks.phone ? `tel:${contactLinks.phone.replace(/\s+/g, "")}` : "#contact";
 
 export const isExternal = (href) => href.startsWith("http");
 

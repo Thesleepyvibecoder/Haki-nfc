@@ -5,7 +5,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { FaWhatsapp, FaPhoneAlt, FaRegEnvelope, FaInstagram } from "react-icons/fa";
 
 import "./Contact.css";
-import { contactLinks, whatsappHref } from "../constants";
+import { contactLinks, phoneHref, whatsappHref } from "../constants";
 import Reveal from "./ui/Reveal";
 
 const interests = ["Business card", "Restaurant or hotel", "Both"];
@@ -69,7 +69,7 @@ const Contact = () => {
 
   const channels = [
     contactLinks.whatsapp && { icon: FaWhatsapp, label: "WhatsApp us", href: whatsappHref("Hi Haki!"), ext: true },
-    contactLinks.phone && { icon: FaPhoneAlt, label: contactLinks.phone, href: `tel:${contactLinks.phone}` },
+    contactLinks.phone && { icon: FaPhoneAlt, label: contactLinks.phone, href: phoneHref() },
     contactLinks.email && { icon: FaRegEnvelope, label: contactLinks.email, href: `mailto:${contactLinks.email}` },
     contactLinks.instagram && { icon: FaInstagram, label: "Instagram", href: contactLinks.instagram, ext: true },
   ].filter(Boolean);
