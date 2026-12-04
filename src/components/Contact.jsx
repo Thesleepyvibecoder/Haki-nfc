@@ -1,48 +1,31 @@
-import React, { useRef, useState } from "react";
-import './Contact.css';
-import { MdContactMail, MdEmail, MdMessage, MdPhone } from 'react-icons/md';
-import { FaUser } from 'react-icons/fa';
-import { motion } from "framer-motion";
+import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { FaWhatsapp, FaPhoneAlt, FaRegEnvelope, FaInstagram } from "react-icons/fa";
 
-import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
-import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
-import PhoneInputLib from 'react-phone-input-2';
-const PhoneInput = PhoneInputLib.default ?? PhoneInputLib;
-import 'react-phone-input-2/lib/style.css';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import "./Contact.css";
+import { contactLinks, whatsappHref } from "../constants";
+import Reveal from "./ui/Reveal";
+
+const interests = ["Business card", "Restaurant or hotel", "Both"];
+const empty = { name: "", phone: "", email: "", interest: interests[0], message: "" };
 
 const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
-
+  const [form, setForm] = useState(empty);
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
-
-    setForm({
-      ...form,
-      [name]: value,
-    });
-  };
+  const set = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setLoading(true);
 
-    if (!form.name || !form.email || !form.message) {
-      setLoading(false);
-      toast.error('Please fill in all fields.');
+    if (!form.name.trim() || !form.message.trim()) {
+      toast.error("Please add your name and a short message.");
+      return;
+    }
+    if (!form.phone.trim() && !form.email.trim()) {
+      toast.error("Please add a phone number or email so we can reply.");
       return;
     }
 
@@ -51,158 +34,117 @@ const Contact = () => {
     const publicKey = import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY;
 
     if (!serviceId || !templateId || !publicKey) {
-      setLoading(false);
-      toast.error("Email service not configured. Please check your .env file.");
-      console.error("Missing EmailJS environment variables: ", { serviceId, templateId, publicKey });
+      toast.error("The contact form isn't set up yet. Please reach us on WhatsApp or phone.");
+      console.error("Missing EmailJS environment variables.");
       return;
     }
 
+    setLoading(true);
     emailjs
       .send(
         serviceId,
         templateId,
         {
           from_name: form.name,
-          to_name: "Haki NFC",
+          to_name: "Haki",
           from_email: form.email,
           to_email: "omkarshidruk08@gmail.com",
-          message: `${form.message}\n\n---\nPhone: ${form.phone}`,
+          message: `${form.message}\n\n---\nInterested in: ${form.interest}\nPhone: ${form.phone || "not given"}`,
         },
         publicKey
       )
       .then(
         () => {
           setLoading(false);
-          toast.success("Thank you. I will get back to you as soon as possible.");
-
-          setForm({
-            name: "",
-            email: "",
-            phone: "",
-            message: "",
-          });
+          toast.success("Thanks! We'll get back to you soon.");
+          setForm(empty);
         },
         (error) => {
           setLoading(false);
           console.error(error);
-
-          toast.error("Ahh, something went wrong. Please try again.");
+          toast.error("Something went wrong. Please try again.");
         }
       );
   };
 
+  const channels = [
+    contactLinks.whatsapp && { icon: FaWhatsapp, label: "WhatsApp us", href: whatsappHref("Hi Haki!"), ext: true },
+    contactLinks.phone && { icon: FaPhoneAlt, label: contactLinks.phone, href: `tel:${contactLinks.phone}` },
+    contactLinks.email && { icon: FaRegEnvelope, label: contactLinks.email, href: `mailto:${contactLinks.email}` },
+    contactLinks.instagram && { icon: FaInstagram, label: "Instagram", href: contactLinks.instagram, ext: true },
+  ].filter(Boolean);
+
   return (
-    <div
-      className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-    >
-      <motion.div
-        variants={slideIn("left", "tween", 0.2, 1)}
-        className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
-      >
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact. <MdContactMail className="inline-block" /></h3>
+    <section id="contact" className="band contact" aria-labelledby="contact-title">
+      <div className="wrap contact__grid">
+        <Reveal className="contact__intro">
+          <h2 id="contact-title" className="display h2">
+            Let&rsquo;s make yours.
+          </h2>
+          <p className="lede">
+            Tell us what you need: cards for you or your team, or stands for
+            your tables. We&rsquo;ll reply with options and a preview.
+          </p>
+          {channels.length > 0 && (
+            <ul className="contact__channels">
+              {channels.map(({ icon: Icon, label, href, ext }) => (
+                <li key={label}>
+                  <a href={href} target={ext ? "_blank" : undefined} rel="noreferrer">
+                    <Icon aria-hidden="true" /> {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Reveal>
 
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className='mt-12 flex flex-col gap-8'
-        >
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4 flex items-center gap-2'><FaUser /> Your Name</span>
-            <input
-              type='text'
-              name='name'
-              value={form.name}
-              onChange={handleChange}
-              placeholder="What's your good name?"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
+        <Reveal as="form" className="contact__form" onSubmit={handleSubmit} noValidate delay={0.1}>
+          <fieldset className="contact__interest">
+            <legend>I&rsquo;m interested in</legend>
+            <div>
+              {interests.map((opt) => (
+                <label key={opt} className={form.interest === opt ? "is-on" : ""}>
+                  <input type="radio" name="interest" value={opt} checked={form.interest === opt} onChange={set} />
+                  {opt}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <label className="field">
+            <span>Your name</span>
+            <input id="contact-name" type="text" name="name" autoComplete="name" value={form.name} onChange={set} />
           </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4 flex items-center gap-2'><MdEmail /> Your email</span>
-            <input
-              type='email'
-              name='email'
-              value={form.email}
-              onChange={handleChange}
-              placeholder="What's your web address?"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4 flex items-center gap-2'><MdPhone /> Phone Number</span>
-            <PhoneInput
-              country={'in'}
-              value={form.phone}
-              onChange={phone => setForm({ ...form, phone })}
-              inputStyle={{
-                width: '100%',
-                height: '58px',
-                backgroundColor: '#151030',
-                border: 'none',
-                borderRadius: '0.5rem',
-                color: 'white',
-                paddingLeft: '48px',
-                fontSize: '16px',
-                fontWeight: '500'
-              }}
-              buttonStyle={{
-                backgroundColor: '#151030',
-                border: 'none',
-                borderRadius: '0.5rem 0 0 0.5rem',
-                paddingLeft: '5px'
-              }}
-              dropdownStyle={{
-                backgroundColor: '#151030',
-                color: 'white',
-                border: '1px solid #aaa6c3'
-              }}
-              containerStyle={{
-                width: '100%',
-              }}
-            />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4 flex items-center gap-2'><MdMessage /> Your Message</span>
+          <div className="field-row">
+            <label className="field">
+              <span>Phone</span>
+              <input id="contact-phone" type="tel" name="phone" autoComplete="tel" inputMode="tel" value={form.phone} onChange={set} />
+            </label>
+            <label className="field">
+              <span>Email</span>
+              <input id="contact-email" type="email" name="email" autoComplete="email" value={form.email} onChange={set} />
+            </label>
+          </div>
+          <label className="field">
+            <span>Message</span>
             <textarea
-              rows={7}
-              name='message'
+              id="contact-message"
+              name="message"
+              rows={4}
               value={form.message}
-              onChange={handleChange}
-              placeholder='What you want to say?'
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
+              onChange={set}
+              placeholder="For example: 20 cards for my sales team, or stands for 12 tables."
             />
           </label>
 
-          <button
-            type='submit'
-            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
-          >
-            {loading ? "Sending..." : "Send"}
+          <button type="submit" className="btn btn--coral contact__submit" disabled={loading}>
+            {loading ? "Sending…" : "Send message"}
           </button>
-        </form>
-      </motion.div>
-
-      <motion.div
-        variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
-      >
-        <EarthCanvas />
-      </motion.div>
-      <ToastContainer
-        position="bottom-right"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="dark"
-      />
-    </div>
+        </Reveal>
+      </div>
+      <ToastContainer position="bottom-center" autoClose={5000} theme="dark" />
+    </section>
   );
 };
 
-export default SectionWrapper(Contact, "contact");
+export default Contact;

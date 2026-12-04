@@ -1,67 +1,30 @@
-import {
-  mobile,
-  backend,
-  creator,
-  web,
-  javascript,
-  typescript,
-  html,
-  css,
-  reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  mongodb,
-  git,
-  figma,
-  docker,
-  meta,
-  starbucks,
-  tesla,
-  shopify,
-  carrent,
-  jobit,
-  tripguide,
-  threejs,
-  weather,
-  calendar,
-  restaurant,
-  hakiTap,
-hakiConnect,
-hakiEngage,
-hakiGrow,
-} from "../assets";
+/*
+ * All site copy and settings in one place.
+ * Values marked SAMPLE are made-up demo content for the phone mock-ups.
+ */
 
 export const navLinks = [
-  {
-    id: "products",
-    title: "Products",
-  },
-  {
-    id: "work",
-    title: "How it works",
-  },
-  {
-    id: "projects",
-    title: "For your business",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
+  { id: "card", title: "Business card" },
+  { id: "venues", title: "Restaurants & hotels" },
+  { id: "how", title: "How it works" },
+  { id: "faq", title: "FAQ" },
 ];
 
 /*
- * Direct contact channels used by the hero, product chapters and the
- * mobile thumb bar. Leave a value empty and those buttons fall back to
- * the #contact form, so nothing links to a dead number.
+ * Direct contact channels. Leave a value empty and every button that
+ * uses it falls back to the contact form, so nothing links to a dead number.
  * whatsapp: international format, digits only, e.g. "919800000000".
  */
 export const contactLinks = {
   whatsapp: "",
   phone: "",
+  email: "",
   instagram: "",
 };
+
+/* Optional: a public Haki card visitors can open, e.g. a customer's page
+   shared with their permission. Leave empty to hide the link. */
+export const liveCardUrl = "";
 
 export const whatsappHref = (message = "") =>
   contactLinks.whatsapp
@@ -70,353 +33,121 @@ export const whatsappHref = (message = "") =>
 
 export const phoneHref = () => (contactLinks.phone ? `tel:${contactLinks.phone}` : "#contact");
 
-/* Sample business shown on the demo phone screens (fictional). */
-export const demoBusiness = {
-  name: "Kaveri Café",
-  place: "Koregaon Park, Pune",
-  review: "Lovely filter coffee and quick service. The tap stand made leaving a review take seconds.",
+export const isExternal = (href) => href.startsWith("http");
+
+/* ---------- Business card ---------- */
+
+/* SAMPLE person shown on the card mock-ups. */
+export const samplePerson = {
+  initials: "AM",
+  name: "Aarav Mehta",
+  company: "Mehta Interiors",
+  role: "Interior designer, residential & retail",
+  tagline: "Spaces that work as good as they look.",
+  about:
+    "Designing homes and shopfronts across Pune for twelve years, from first sketch to final handover.",
 };
 
-/*
- * Product chapters. `visual` picks the drawn scene; chapters without a
- * built visual are not rendered yet. Spec lines (`gets`) are draft copy:
- * confirm materials and sizes before launch.
- */
-export const products = [
+export const cardFeatures = [
   {
-    id: "review-stand",
-    visual: "tap-stand",
-    name: "Google review stand",
-    pitch:
-      "Customers tap their phone on the stand and your Google review page opens, stars ready. No searching for your business, no app.",
-    opens: "Your Google review page",
-    usedAt: "Counters, tables, reception desks and checkouts",
-    gets: "Stand with NFC chip and a QR code for older phones, finished with your logo",
-    ask: "Hi Haki, I'd like a Google review stand for my business.",
+    title: "Saved in one tap",
+    text: "Save contact adds your name, number, email and company straight to their phone. Nothing to type.",
   },
   {
-    id: "business-card",
-    name: "Smart business card",
-    pitch: "One tap shares your contact details, website and socials, with a Save contact button.",
-    opens: "Your digital profile",
-    usedAt: "Owners, agents, sales teams and consultants",
-    gets: "NFC card with a QR code on the back",
-    ask: "Hi Haki, I'd like smart business cards.",
+    title: "Every way to reach you",
+    text: "Call, WhatsApp, email, directions, website and your socials, each one tap away.",
   },
   {
-    id: "digital-profile",
-    name: "Digital business profile",
-    pitch: "One page for call, WhatsApp, directions, socials, reviews and your catalogue.",
-    opens: "Your business page",
-    usedAt: "Behind every Haki card and stand, and shareable as a link",
-    gets: "A hosted profile page for your business",
-    ask: "Hi Haki, I'd like a digital business profile.",
+    title: "Show your work",
+    text: "A collection and catalogue section for products, projects or services, with photos.",
   },
   {
-    id: "digital-menu",
-    name: "Digital menu",
-    pitch: "Table tags that open your menu, prices and specials.",
-    opens: "Your menu",
-    usedAt: "Cafés, restaurants, hotels and salons",
-    gets: "Table tents or stickers with NFC and QR",
-    ask: "Hi Haki, I'd like a digital menu for my tables.",
+    title: "Hours and location",
+    text: "Opening hours and a map link, so people know when and where to find you.",
+  },
+  {
+    title: "English, मराठी, हिन्दी",
+    text: "Visitors switch the page language themselves.",
+  },
+  {
+    title: "Share it anywhere",
+    text: "Built-in share button and QR code, so your card also works over chat and on screens.",
   },
 ];
 
-const services = [
-  {
-    title: "Web Developer",
-    icon: web,
-  },
-  {
-    title: "React Native Developer",
-    icon: mobile,
-  },
-  {
-    title: "Backend Developer",
-    icon: backend,
-  },
-  {
-    title: "Content Creator",
-    icon: creator,
-  },
+export const paperVsHaki = [
+  { point: "Runs out", paper: "Reprint when the box is empty", haki: "One card, tapped again and again" },
+  { point: "Details change", paper: "Old cards are wrong forever", haki: "Your page is updated, the card stays" },
+  { point: "Saving your number", paper: "They type it in, or lose the card", haki: "Save contact in one tap" },
+  { point: "What it can show", paper: "A name and a number", haki: "Links, photos, catalogue, hours, map" },
 ];
 
-const technologies = [
-  {
-    name: "NFC Technology",
-    icon: mobile,
-    level: "Expert",
-  },
-  {
-    name: "Smart Links",
-    icon: web,
-    level: "Expert",
-  },
-  {
-    name: "Digital Profiles",
-    icon: creator,
-    level: "Expert",
-  },
-  {
-    name: "Google Reviews",
-    icon: restaurant,
-    level: "Advanced",
-  },
-  {
-    name: "Social Media",
-    icon: mobile,
-    level: "Advanced",
-  },
-  {
-    name: "QR Integration",
-    icon: web,
-    level: "Advanced",
-  },
-  {
-    name: "Digital Business Cards",
-    icon: creator,
-    level: "Expert",
-  },
-  {
-    name: "Customer Engagement",
-    icon: git,
-    level: "Advanced",
-  },
-  {
-    name: "Contact Sharing",
-    icon: mobile,
-    level: "Expert",
-  },
-  {
-    name: "Tap-to-Connect",
-    icon: web,
-    level: "Expert",
-  },
-  {
-    name: "Brand Visibility",
-    icon: creator,
-    level: "Advanced",
-  },
-  {
-    name: "Smart NFC Products",
-    icon: mobile,
-    level: "Expert",
-  },
+/* ---------- Restaurants & hotels ---------- */
+
+/* SAMPLE venue shown on the table mock-ups. */
+export const sampleVenue = {
+  name: "The Banyan House",
+  place: "Lonavala",
+  kind: "Restaurant & stay",
+  table: "Table 7",
+};
+
+/* What the venue page offers. `addon` features are optional extras. */
+export const venueFeatures = [
+  { id: "menu", title: "Digital menu", text: "Your full menu with photos, prices and veg / non-veg marks. Change it any time without reprinting." },
+  { id: "order", title: "Order from the table", text: "Guests pick dishes and send the order with their table number. An optional add-on.", addon: true },
+  { id: "book", title: "Book a room", text: "Room types and a booking request, for hotels and stays." },
+  { id: "connect", title: "Review, call, WhatsApp, save", text: "Google review, call, WhatsApp and save contact buttons on the same page." },
 ];
 
-const experiences = [
-  {
-    title: "Tap",
-    company_name: "Start the Experience",
-    icon: hakiTap,
-    iconBg: "#383E56",
-    date: "Step 01",
-    skills: ["NFC", "One Tap", "Instant"],
-    points: [
-      "Customers simply tap their phone on your Haki NFC product.",
-      "No app, QR code, or complicated process is required.",
-      "The NFC technology instantly detects the interaction and gets things moving.",
-    ],
-  },
-  {
-    title: "Connect",
-    company_name: "Open Your Digital Experience",
-    icon: hakiConnect,
-    iconBg: "#E6DEDD",
-    date: "Step 02",
-    skills: ["Smart Link", "Mobile", "Seamless"],
-    points: [
-      "The tap instantly opens the digital destination you've configured.",
-      "Send customers to your Google review page, website, contact details, social profiles, or any other link.",
-      "One physical product can become a direct bridge between your customer and your business.",
-    ],
-  },
-  {
-    title: "Engage",
-    company_name: "Turn Taps Into Interactions",
-    icon: hakiEngage,
-    iconBg: "#383E56",
-    date: "Step 03",
-    skills: ["Reviews", "Contacts", "Socials"],
-    points: [
-      "Make it effortless for customers to review, connect, follow, or discover your business.",
-      "Give every customer a simple and memorable way to interact with your brand.",
-      "Create more meaningful digital interactions without adding friction.",
-    ],
-  },
-  {
-    title: "Grow",
-    company_name: "Build Better Customer Connections",
-    icon: hakiGrow,
-    iconBg: "#E6DEDD",
-    date: "Step 04",
-    skills: ["Engagement", "Visibility", "Growth"],
-    points: [
-      "Turn everyday customer interactions into opportunities for growth.",
-      "Make your business easier to discover, remember, and connect with.",
-      "Haki NFC helps bring your physical and digital customer experience together.",
-    ],
-  },
+/* SAMPLE menu for the mock-ups. Prices in rupees. */
+export const sampleMenu = [
+  { name: "Masala corn bhel", price: 220, veg: true },
+  { name: "Paneer tikka", price: 340, veg: true },
+  { name: "Kolhapuri chicken", price: 420, veg: false },
+  { name: "Dal khichdi, ghee", price: 260, veg: true },
+  { name: "Filter coffee", price: 120, veg: true },
 ];
 
-const testimonials = [
-  {
-    testimonial:
-      "I thought it was impossible to make a website as beautiful as our product, but Tanmay proved me wrong.",
-    name: "Sara Lee",
-    designation: "CFO",
-    company: "Acme Co",
-    image: "https://randomuser.me/api/portraits/women/4.jpg",
-    date: "March 2024",
-  },
-  {
-    testimonial:
-      "I've never met a web developer who truly cares about their clients' success like Tanmay does.",
-    name: "Chris Brown",
-    designation: "COO",
-    company: "DEF Corp",
-    image: "https://randomuser.me/api/portraits/men/5.jpg",
-    date: "July 2024",
-  },
-  {
-    testimonial:
-      "After Tanmay optimized our website, our traffic increased by 50%. We can't thank them enough!",
-    name: "Lisa Wang",
-    designation: "CTO",
-    company: "456 Enterprises",
-    image: "https://randomuser.me/api/portraits/women/6.jpg",
-    date: "November 2024",
-  },
+export const sampleRooms = [
+  { name: "Garden room", detail: "Queen bed · Garden view", price: 3800 },
+  { name: "Banyan suite", detail: "King bed · Balcony", price: 5600 },
 ];
 
-const projects = [
-  {
-    name: "Car Rent",
-    description:
-      "Web-based platform that allows users to search, book, and manage car rentals from various providers, providing a convenient and efficient solution for transportation needs.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "mongodb",
-        color: "green-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: carrent,
-    source_code_link: "https://github.com/",
-  },
-  {
-    name: "Job IT",
-    description:
-      "Web application that enables users to search for job openings, view estimated salary ranges for positions, and locate available jobs based on their current location.",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "restapi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "scss",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: jobit,
-    source_code_link: "https://github.com/",
-  },
-  {
-    name: "Trip Guide",
-    description:
-      "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
-    tags: [
-      {
-        name: "nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "supabase",
-        color: "green-text-gradient",
-      },
-      {
-        name: "css",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: tripguide,
-    source_code_link: "https://github.com/",
-  },
-  {
-    name: "Weather Web",
-    description:
-      "A real-time weather dashboard providing accurate forecasts, conditions, and detailed meteorological data with a sleek, dark-mode user interface.",
-    tags: [
-      {
-        name: "javascript",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "api",
-        color: "green-text-gradient",
-      },
-      {
-        name: "css",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: weather,
-    source_code_link: "https://tacticalreader.github.io/WEATHER-WEB/",
-  },
-  {
-    name: "Calendar App",
-    description:
-      "A modern, intuitive calendar application for managing events and schedules, featuring day, week, and month views with color-coded organization.",
-    tags: [
-      {
-        name: "javascript",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "html",
-        color: "green-text-gradient",
-      },
-      {
-        name: "css",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: calendar,
-    source_code_link: "https://tacticalreader.github.io/Calendar-App/",
-  },
-  {
-    name: "Restaurant Template",
-    description:
-      "An elegant, responsive landing page template for restaurants, showcasing menus, reservations, and a gallery with a premium visual design.",
-    tags: [
-      {
-        name: "html",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "css",
-        color: "green-text-gradient",
-      },
-      {
-        name: "javascript",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: restaurant,
-    source_code_link: "https://github.com/TacticalReader/Restaurant-template-website",
-  },
+/* ---------- How it works ---------- */
+
+export const steps = [
+  { title: "Tell us about you", text: "Send your details, logo, photos, and for venues your menu and rooms." },
+  { title: "We build your page", text: "We set up your Haki page and share a preview link to check." },
+  { title: "Your card or stands arrive", text: "NFC cards, or QR + NFC table stands, linked to your page." },
+  { title: "People tap and connect", text: "Customers open your page with a tap or a scan. No app needed." },
 ];
 
-export { services, technologies, experiences, testimonials, projects };
+/* ---------- FAQ ---------- */
+
+export const faqs = [
+  {
+    q: "Does the person tapping need an app?",
+    a: "No. Phones with NFC open the page with a tap, and any phone camera can scan the QR code instead.",
+  },
+  {
+    q: "Which phones can tap?",
+    a: "Most recent Android phones and iPhones have NFC. If a phone can't tap, the QR code on the card or stand opens the same page.",
+  },
+  {
+    q: "Can I change my details later?",
+    a: "Yes. Your card or stand links to your Haki page, so when your number, menu or prices change, we update the page and nothing needs reprinting.",
+  },
+  {
+    q: "Is table ordering included with the menu?",
+    a: "The digital menu works on its own. Ordering from the table is an add-on you can switch on when you're ready.",
+  },
+  {
+    q: "How many table stands do I need?",
+    a: "Usually one per table, plus one at the reception or counter. We'll suggest a number when you tell us your layout.",
+  },
+  {
+    q: "Can my whole team get cards?",
+    a: "Yes. Each person gets their own card and page, with your company's branding.",
+  },
+];

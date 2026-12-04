@@ -1,31 +1,21 @@
 import { FaWhatsapp, FaPhoneAlt } from "react-icons/fa";
-import { HiViewGrid } from "react-icons/hi";
 
 import "./MobileBar.css";
-import { phoneHref, whatsappHref } from "../constants";
+import { isExternal, phoneHref, whatsappHref } from "../constants";
 
-/** Fixed thumb bar shown on phones only (hidden above 767px). */
+/** Fixed thumb bar on phones (hidden above 767px). */
 const MobileBar = () => {
-  const wa = whatsappHref("Hi Haki, I'd like to know more about your products.");
-
+  const wa = whatsappHref("Hi Haki, I'd like to know more.");
   return (
-    <nav className="hk-thumbbar" aria-label="Quick actions">
-      <a
-        href={wa}
-        className="hk-thumbbar__item hk-thumbbar__item--primary"
-        target={wa.startsWith("http") ? "_blank" : undefined}
-        rel="noreferrer"
-      >
-        <FaWhatsapp aria-hidden="true" />
-        WhatsApp
+    <nav className="thumbbar" aria-label="Quick actions">
+      <a href={wa} className="thumbbar__item" target={isExternal(wa) ? "_blank" : undefined} rel="noreferrer">
+        <FaWhatsapp aria-hidden="true" /> WhatsApp
       </a>
-      <a href={phoneHref()} className="hk-thumbbar__item">
-        <FaPhoneAlt aria-hidden="true" />
-        Call
+      <a href={phoneHref()} className="thumbbar__item">
+        <FaPhoneAlt aria-hidden="true" /> Call
       </a>
-      <a href="#products" className="hk-thumbbar__item">
-        <HiViewGrid aria-hidden="true" />
-        Products
+      <a href="#contact" className="thumbbar__item thumbbar__item--main">
+        Get started
       </a>
     </nav>
   );

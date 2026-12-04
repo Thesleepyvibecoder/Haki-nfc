@@ -1,43 +1,25 @@
-import { BrowserRouter } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import CardSection from "./components/CardSection";
+import VenueSection from "./components/VenueSection";
+import { HowItWorks, Faq, Footer } from "./components/Closing";
+import Contact from "./components/Contact";
+import MobileBar from "./components/MobileBar";
 
-import {
-  About,
-  Contact,
-  Experience,
-  Hero,
-  MobileBar,
-  Navbar,
-  Products,
-  ScrollToTop,
-  StarsCanvas,
-  Tech,
-  Works,
-} from "./components";
-
-const App = () => {
-  return (
-    <BrowserRouter>
-      {/* Redesigned sections (porcelain / ink system) */}
-      <Navbar />
+const App = () => (
+  <>
+    <Navbar />
+    <main>
       <Hero />
-      <Products />
-
-      {/* Legacy sections, to be replaced one by one */}
-      <div className="relative z-0 bg-primary">
-        <About />
-        <Experience />
-        <Tech />
-        <Works />
-        <div className="relative z-0">
-          <Contact />
-          <StarsCanvas />
-        </div>
-      </div>
-
-      <ScrollToTop />
-      <MobileBar />
-    </BrowserRouter>
-  );
-};
+      <CardSection />
+      <VenueSection />
+      <HowItWorks />
+      <Faq />
+      <Contact />
+    </main>
+    <Footer />
+    <MobileBar />
+  </>
+);
 
 export default App;

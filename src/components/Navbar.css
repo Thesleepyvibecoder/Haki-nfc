@@ -1,165 +1,146 @@
-/* =====================================================
-   Navbar (Haki redesign)
-   Porcelain bar; becomes solid with a hairline once scrolled.
-   ===================================================== */
-
-.hk-nav {
+.nav {
   position: fixed;
   top: 0;
   right: 0;
   left: 0;
-  z-index: 40;
+  z-index: 50;
   border-bottom: 1px solid transparent;
-  background: rgba(243, 242, 238, 0);
-  font-family: var(--font-body);
   transition:
     background-color 200ms ease,
     border-color 200ms ease;
 }
 
-.hk-nav.is-solid {
-  border-bottom-color: var(--color-stone);
-  background: rgba(243, 242, 238, 0.92);
-  backdrop-filter: blur(12px);
+.nav.is-solid {
+  border-bottom-color: var(--color-line);
+  background: rgba(14, 15, 18, 0.88);
+  backdrop-filter: blur(14px);
 }
 
-.hk-nav__inner {
+.nav__inner {
   display: flex;
-  max-width: var(--hk-max);
+  max-width: var(--max);
   align-items: center;
   gap: 28px;
   margin: 0 auto;
-  padding: 12px var(--hk-gutter);
+  padding: 12px var(--gutter);
 }
 
-.hk-nav__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+.nav__brand {
   margin-right: auto;
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-stretch: 125%;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  color: var(--color-paper);
+  font-size: 26px;
   text-decoration: none;
 }
 
-.hk-nav__links {
+.nav__links {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.hk-nav__links a {
+.nav__links a {
   position: relative;
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   padding: 0 12px;
-  color: var(--color-graphite);
+  color: #c9ccd3;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
+  transition: color 160ms ease;
 }
 
-.hk-nav__links a::after {
+.nav__links a::after {
   content: "";
   position: absolute;
   right: 12px;
-  bottom: 8px;
+  bottom: 6px;
   left: 12px;
   height: 2px;
-  background: var(--color-signal);
+  background: var(--color-coral);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 200ms var(--ease-haki);
+  transition: transform 200ms var(--ease-out);
 }
 
-.hk-nav__links a:hover::after,
-.hk-nav__links a.is-active::after {
+.nav__links a:hover,
+.nav__links a.is-active {
+  color: var(--color-paper);
+}
+
+.nav__links a:hover::after,
+.nav__links a.is-active::after {
   transform: scaleX(1);
 }
 
-.hk-nav__links a.is-active {
-  color: var(--color-ink);
-}
-
-.hk-nav a:focus-visible,
-.hk-nav button:focus-visible {
-  outline: 3px solid var(--color-signal);
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
-.hk-nav__cta {
+.nav__cta {
   min-height: 44px;
   padding: 0 20px;
   font-size: 15px;
 }
 
-.hk-nav__toggle {
+.nav__toggle {
   display: none;
-  align-items: center;
-  justify-content: center;
   width: 48px;
   height: 48px;
-  border: 1.5px solid var(--color-stone-deep);
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--color-line);
   border-radius: 999px;
   background: transparent;
-  color: var(--color-ink);
+  color: var(--color-paper);
   font-size: 24px;
   cursor: pointer;
 }
 
-.hk-nav__menu {
+.nav__menu {
   display: none;
 }
 
-@media (max-width: 900px) {
-  .hk-nav__links,
-  .hk-nav__cta {
+@media (max-width: 920px) {
+  .nav__links,
+  .nav__cta {
     display: none;
   }
 
-  .hk-nav__toggle {
+  .nav__toggle {
     display: inline-flex;
   }
 
-  .hk-nav__menu {
+  .nav__menu {
     display: grid;
-    gap: 16px;
     max-height: 0;
+    gap: 18px;
     overflow: hidden;
-    padding: 0 var(--hk-gutter);
+    padding: 0 var(--gutter);
     transition:
-      max-height 320ms var(--ease-haki),
-      padding 320ms var(--ease-haki);
+      max-height 320ms var(--ease-out),
+      padding 320ms var(--ease-out);
   }
 
-  .hk-nav__menu.is-open {
-    max-height: 420px;
-    padding-bottom: 20px;
+  .nav__menu.is-open {
+    max-height: 460px;
+    padding-bottom: 22px;
   }
 
-  .hk-nav__menu ul {
+  .nav__menu ul {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .hk-nav__menu li a {
+  .nav__menu li a {
     display: flex;
+    min-height: 56px;
     align-items: center;
-    min-height: 52px;
-    border-bottom: 1px solid var(--color-stone);
-    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-paper);
     font-family: var(--font-display);
-    font-size: 20px;
-    font-stretch: 112%;
-    font-weight: 600;
+    font-size: 19px;
+    font-weight: 500;
     text-decoration: none;
   }
 }

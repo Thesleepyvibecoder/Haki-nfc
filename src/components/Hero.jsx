@@ -1,72 +1,75 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { FaWhatsapp } from "react-icons/fa";
-import { HiArrowDown } from "react-icons/hi";
+import { HiArrowRight } from "react-icons/hi";
 
 import "./Hero.css";
-import { demoBusiness, whatsappHref } from "../constants";
-import TapStage from "./haki/TapStage";
+import { samplePerson, sampleVenue } from "../constants";
+import { NfcCard, Phone, TableStand } from "./ui/Objects";
+import { CardScreen, VenueScreen } from "./ui/Screens";
 
-const facts = [
-  "No app to install",
-  "Works on modern iPhone and Android phones",
-  "QR code on every product for older phones",
-];
-
-const Hero = () => {
-  const reduce = useReducedMotion();
-  const rise = (delay) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 18 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
-        };
-
-  return (
-    <section id="top" className="hk-hero">
-      <div className="hk-hero__inner">
-        <div className="hk-hero__head">
-          <motion.h1 className="hk-display hk-hero__title" {...rise(0.05)}>
-            Put your business one tap away.
-          </motion.h1>
-
-          <motion.div className="hk-hero__side" {...rise(0.15)}>
-            <p className="hk-hero__sub">
-              Google review stands, smart business cards, digital profiles and
-              menus that open your business on any customer&rsquo;s phone.
-            </p>
-            <div className="hk-hero__actions">
-              <a href="#products" className="hk-btn hk-btn--primary">
-                Find your product <HiArrowDown aria-hidden="true" />
-              </a>
-              <a
-                href={whatsappHref("Hi Haki, I'd like to know more about your products.")}
-                className="hk-btn hk-btn--ghost"
-                target={whatsappHref().startsWith("http") ? "_blank" : undefined}
-                rel="noreferrer"
-              >
-                <FaWhatsapp aria-hidden="true" /> Chat on WhatsApp
-              </a>
-            </div>
-          </motion.div>
-        </div>
-
-        <motion.div {...rise(0.25)}>
-          <TapStage variant="hero" business={demoBusiness} label="Tap again" />
-        </motion.div>
-
-        <ul className="hk-hero__facts">
-          {facts.map((f) => (
-            <li key={f}>
-              <span aria-hidden="true" />
-              {f}
-            </li>
-          ))}
-        </ul>
+/*
+ * Hero: one line on what Haki does, then the two products as two
+ * "doors" side by side. Each door shows the physical object and the
+ * page it opens, and jumps to that product's section.
+ * Nothing here waits for JavaScript to appear: the first screen shows at once.
+ */
+const Hero = () => (
+  <section id="top" className="hero">
+    <div className="wrap">
+      <div className="hero__head">
+        <h1 className="display hero__title">
+          Tap once. Your business opens on their phone.
+        </h1>
+        <p className="lede hero__lede">
+          NFC and QR business cards for professionals, and table stands that
+          open your menu, orders and bookings for restaurants and hotels. No
+          app needed.
+        </p>
       </div>
-    </section>
-  );
-};
+
+      <div className="hero__doors">
+        <a href="#card" className="door door--card">
+          <div className="door__scene" aria-hidden="true">
+            <span className="door__ring" />
+            <div className="door__phone">
+              <Phone>
+                <CardScreen person={samplePerson} />
+              </Phone>
+            </div>
+            <div className="door__object door__object--card">
+              <NfcCard person={samplePerson} />
+            </div>
+          </div>
+          <div className="door__label">
+            <span>
+              <strong>Haki Card</strong>
+              For professionals. Replaces your paper business card.
+            </span>
+            <HiArrowRight className="door__arrow" aria-hidden="true" />
+          </div>
+        </a>
+
+        <a href="#venues" className="door door--venue">
+          <div className="door__scene" aria-hidden="true">
+            <span className="door__ring" />
+            <div className="door__object door__object--stand">
+              <TableStand venue={sampleVenue} />
+            </div>
+            <div className="door__phone">
+              <Phone>
+                <VenueScreen venue={sampleVenue} view="home" />
+              </Phone>
+            </div>
+          </div>
+          <div className="door__label">
+            <span>
+              <strong>Haki Table</strong>
+              For restaurants and hotels. Menu, ordering and bookings.
+            </span>
+            <HiArrowRight className="door__arrow" aria-hidden="true" />
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+);
 
 export default Hero;
