@@ -1,0 +1,61 @@
+/* =====================================================
+   Mobile thumb bar — replaces floating buttons on phones.
+   ===================================================== */
+
+.hk-thumbbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .hk-thumbbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 6px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--color-ink-line);
+    background: var(--color-ink);
+    font-family: var(--font-body);
+  }
+
+  .hk-thumbbar__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    border-radius: 14px;
+    background: var(--color-ink-2);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .hk-thumbbar__item svg {
+    font-size: 17px;
+  }
+
+  .hk-thumbbar__item--primary {
+    background: var(--color-signal);
+  }
+
+  .hk-thumbbar__item:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  /* Keep the last content clear of the bar, and retire the
+     floating scroll-to-top button on phones. */
+  #root {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hk-hide-mobile {
+    display: none !important;
+  }
+}

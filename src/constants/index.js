@@ -34,24 +34,92 @@ hakiGrow,
 
 export const navLinks = [
   {
-    id: "about",
-    title: "About",
+    id: "products",
+    title: "Products",
   },
   {
     id: "work",
-    title: "How It Works",
-  },
-  {
-    id: "skills",
-    title: "Solutions",
+    title: "How it works",
   },
   {
     id: "projects",
-    title: "For whom",
+    title: "For your business",
   },
   {
     id: "contact",
     title: "Contact",
+  },
+];
+
+/*
+ * Direct contact channels used by the hero, product chapters and the
+ * mobile thumb bar. Leave a value empty and those buttons fall back to
+ * the #contact form, so nothing links to a dead number.
+ * whatsapp: international format, digits only, e.g. "919800000000".
+ */
+export const contactLinks = {
+  whatsapp: "",
+  phone: "",
+  instagram: "",
+};
+
+export const whatsappHref = (message = "") =>
+  contactLinks.whatsapp
+    ? `https://wa.me/${contactLinks.whatsapp}${message ? `?text=${encodeURIComponent(message)}` : ""}`
+    : "#contact";
+
+export const phoneHref = () => (contactLinks.phone ? `tel:${contactLinks.phone}` : "#contact");
+
+/* Sample business shown on the demo phone screens (fictional). */
+export const demoBusiness = {
+  name: "Kaveri Café",
+  place: "Koregaon Park, Pune",
+  review: "Lovely filter coffee and quick service. The tap stand made leaving a review take seconds.",
+};
+
+/*
+ * Product chapters. `visual` picks the drawn scene; chapters without a
+ * built visual are not rendered yet. Spec lines (`gets`) are draft copy:
+ * confirm materials and sizes before launch.
+ */
+export const products = [
+  {
+    id: "review-stand",
+    visual: "tap-stand",
+    name: "Google review stand",
+    pitch:
+      "Customers tap their phone on the stand and your Google review page opens, stars ready. No searching for your business, no app.",
+    opens: "Your Google review page",
+    usedAt: "Counters, tables, reception desks and checkouts",
+    gets: "Stand with NFC chip and a QR code for older phones, finished with your logo",
+    ask: "Hi Haki, I'd like a Google review stand for my business.",
+  },
+  {
+    id: "business-card",
+    name: "Smart business card",
+    pitch: "One tap shares your contact details, website and socials, with a Save contact button.",
+    opens: "Your digital profile",
+    usedAt: "Owners, agents, sales teams and consultants",
+    gets: "NFC card with a QR code on the back",
+    ask: "Hi Haki, I'd like smart business cards.",
+  },
+  {
+    id: "digital-profile",
+    name: "Digital business profile",
+    pitch: "One page for call, WhatsApp, directions, socials, reviews and your catalogue.",
+    opens: "Your business page",
+    usedAt: "Behind every Haki card and stand, and shareable as a link",
+    gets: "A hosted profile page for your business",
+    ask: "Hi Haki, I'd like a digital business profile.",
+  },
+  {
+    id: "digital-menu",
+    name: "Digital menu",
+    pitch: "Table tags that open your menu, prices and specials.",
+    opens: "Your menu",
+    usedAt: "Cafés, restaurants, hotels and salons",
+    gets: "Table tents or stickers with NFC and QR",
+    ask: "Hi Haki, I'd like a digital menu for my tables.",
   },
 ];
 

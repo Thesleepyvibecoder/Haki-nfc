@@ -1,30 +1,43 @@
 import { BrowserRouter } from "react-router-dom";
 
-import { About, Contact, Experience, Feedbacks, Hero, Navbar, Tech, Works, StarsCanvas, ScrollToTop, CTAButtons, Greeting } from "./components";
+import {
+  About,
+  Contact,
+  Experience,
+  Hero,
+  MobileBar,
+  Navbar,
+  Products,
+  ScrollToTop,
+  StarsCanvas,
+  Tech,
+  Works,
+} from "./components";
 
 const App = () => {
   return (
     <BrowserRouter>
-      <div className='relative z-0 bg-primary'>
-        <div className='bg-hero-pattern bg-cover bg-no-repeat bg-center'>
-          <Navbar />
-          <Hero />
-          <Greeting />
-        </div>
+      {/* Redesigned sections (porcelain / ink system) */}
+      <Navbar />
+      <Hero />
+      <Products />
+
+      {/* Legacy sections, to be replaced one by one */}
+      <div className="relative z-0 bg-primary">
         <About />
         <Experience />
         <Tech />
         <Works />
-        {/* <Feedbacks /> */}
-        <div className='relative z-0'>
+        <div className="relative z-0">
           <Contact />
           <StarsCanvas />
         </div>
-        <CTAButtons />
-        <ScrollToTop />
       </div>
+
+      <ScrollToTop />
+      <MobileBar />
     </BrowserRouter>
   );
-}
+};
 
 export default App;

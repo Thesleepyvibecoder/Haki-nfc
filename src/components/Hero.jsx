@@ -1,98 +1,69 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { FaWhatsapp } from "react-icons/fa";
+import { HiArrowDown } from "react-icons/hi";
+
 import "./Hero.css";
-import { FaWhatsapp, FaInstagram, FaPhoneAlt } from "react-icons/fa";
+import { demoBusiness, whatsappHref } from "../constants";
+import TapStage from "./haki/TapStage";
 
-
-import { fadeIn, textVariant } from "../utils/motion";
+const facts = [
+  "No app to install",
+  "Works on modern iPhone and Android phones",
+  "QR code on every product for older phones",
+];
 
 const Hero = () => {
+  const reduce = useReducedMotion();
+  const rise = (delay) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 18 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+        };
+
   return (
-    <section className="hero-section">
-      <div className="hero-copy-wrap">
-        <div className="hero-accent" aria-hidden="true">
-          <div className="hero-accent-dot" />
-          <div className="hero-accent-line" />
-        </div>
+    <section id="top" className="hk-hero">
+      <div className="hk-hero__inner">
+        <div className="hk-hero__head">
+          <motion.h1 className="hk-display hk-hero__title" {...rise(0.05)}>
+            Put your business one tap away.
+          </motion.h1>
 
-        <div className="hero-copy">
-          <h1 className="hero-title">
-            Welcome to{" "}
-            <motion.span
-              variants={textVariant(0.5)}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: false, amount: 0.25 }}
-              className="hero-name"
-            >
-              Haki NFC
-            </motion.span>
-          </h1>
-
-          <motion.p
-            variants={fadeIn("", "", 0.1, 1)}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: false, amount: 0.25 }}
-            className="hero-subtitle"
-          >
-            Smart NFC solutions for businesses, brands
-            <br className="hero-line-break" />
-            and modern digital experiences.
-          </motion.p>
-
-          <motion.div
-            variants={fadeIn("", "", 0.5, 1)}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: false, amount: 0.25 }}
-            className="hero-socials"
-          >
-            <a
-              href="#contact"
-              className="hero-social-link"
-              aria-label="WhatsApp"
-            >
-              <FaWhatsapp />
-            </a>
-
-            <a
-              href="#contact"
-              className="hero-social-link"
-              aria-label="Instagram"
-            >
-              <FaInstagram />
-            </a>
-
-            <a
-              href="#contact"
-              className="hero-social-link"
-              aria-label="Phone"
-            >
-              <FaPhoneAlt />
-            </a>
+          <motion.div className="hk-hero__side" {...rise(0.15)}>
+            <p className="hk-hero__sub">
+              Google review stands, smart business cards, digital profiles and
+              menus that open your business on any customer&rsquo;s phone.
+            </p>
+            <div className="hk-hero__actions">
+              <a href="#products" className="hk-btn hk-btn--primary">
+                Find your product <HiArrowDown aria-hidden="true" />
+              </a>
+              <a
+                href={whatsappHref("Hi Haki, I'd like to know more about your products.")}
+                className="hk-btn hk-btn--ghost"
+                target={whatsappHref().startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+              >
+                <FaWhatsapp aria-hidden="true" /> Chat on WhatsApp
+              </a>
+            </div>
           </motion.div>
         </div>
-      </div>
-            <div className="hero-device" aria-hidden="true">
-        <img src="/nfc-device.png" alt="" />
-      </div>
 
-      <div className="hero-scroll-indicator">
-        <a href="#about">
-          <div className="hero-scroll-shell">
-            <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-              className="hero-scroll-dot"
-            />
-          </div>
-        </a>
+        <motion.div {...rise(0.25)}>
+          <TapStage variant="hero" business={demoBusiness} label="Tap again" />
+        </motion.div>
+
+        <ul className="hk-hero__facts">
+          {facts.map((f) => (
+            <li key={f}>
+              <span aria-hidden="true" />
+              {f}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

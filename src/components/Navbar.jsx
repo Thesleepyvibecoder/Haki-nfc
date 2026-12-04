@@ -1,209 +1,119 @@
-import React, { useEffect, useState } from "react";
-import "./Navbar.css";
-import { Link } from "react-router-dom";
-import {
-  FaUser,
-  FaBriefcase,
-  FaFolderOpen,
-  FaEnvelope,
-  FaLightbulb,
-} from "react-icons/fa";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { HiOutlineMenuAlt4, HiX } from "react-icons/hi";
 
+import "./Navbar.css";
 import { navLinks } from "../constants";
-import { logo, menu, close } from "../assets";
-import { fadeIn } from "../utils/motion";
+import HakiMark from "./haki/HakiMark";
+
+// A nav target is either a <section id> itself or the hash-span that
+// SectionWrapper puts inside its <section>.
+const sectionFor = (id) => {
+  const el = document.getElementById(id);
+  if (!el) return null;
+  return el.tagName === "SECTION" ? el : el.parentElement;
+};
 
 const Navbar = () => {
   const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
 
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-
-      const firstLink = navLinks[0];
-
-      if (firstLink) {
-        const element = document.getElementById(firstLink.id);
-
-        if (element && element.parentElement) {
-          const sectionTop = element.parentElement.offsetTop;
-
-          if (scrollTop < sectionTop - 100) {
-            setActive("");
-            return;
-          }
-        }
-      }
-
-      if (
-        window.innerHeight + window.scrollY >=
-        document.body.offsetHeight - 50
-      ) {
-        const lastLink = navLinks[navLinks.length - 1];
-
-        if (lastLink) {
-          setActive(lastLink.title);
-        }
-
+      if (window.innerHeight + y >= document.body.offsetHeight - 50) {
+        setActive(navLinks[navLinks.length - 1].id);
         return;
       }
 
+      let current = "";
       for (const nav of navLinks) {
-        const element = document.getElementById(nav.id);
-
-        if (element) {
-          const section = element.parentElement;
-
-          if (section) {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-
-            if (
-              scrollTop >= sectionTop - 100 &&
-              scrollTop < sectionTop + sectionHeight - 100
-            ) {
-              setActive(nav.title);
-              break;
-            }
-          }
-        }
+        const section = sectionFor(nav.id);
+        // Page position, independent of which element is the offsetParent.
+        const top = section ? section.getBoundingClientRect().top + y : Infinity;
+        if (y >= top - 120) current = nav.id;
       }
+      setActive(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const getNavIcon = (title) => {
-    switch (title) {
-      case "About":
-        return FaUser;
-
-      case "How It Works":
-        return FaBriefcase;
-
-      case "Solutions":
-        return FaLightbulb;
-
-      case "Products":
-        return FaFolderOpen;
-
-      case "Contact":
-        return FaEnvelope;
-
-      default:
-        return FaUser;
-    }
-  };
+  // Close the mobile menu with Escape.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <motion.nav
-      variants={fadeIn("down", "spring", 0.2, 1)}
-      initial="hidden"
-      animate="show"
-      className={`site-navbar ${
-        scrolled ? "site-navbar--scrolled" : ""
-      }`}
-    >
-      <div className="navbar-inner">
-        <Link
-          to="/"
-          className="navbar-brand"
+    <header className={`hk-nav ${scrolled || open ? "is-solid" : ""}`}>
+      <nav className="hk-nav__inner" aria-label="Main">
+        <a
+          href="#top"
+          className="hk-nav__brand"
           onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
+            setOpen(false);
           }}
         >
-          <img src={logo} alt="Haki logo" className="navbar-logo" />
+          <HakiMark size={34} />
+          <span>Haki</span>
+        </a>
 
-          <p className="navbar-name">
-            Haki
-          </p>
-        </Link>
-
-        <ul className="desktop-nav">
-          {navLinks.map((nav) => {
-            const IconComponent = getNavIcon(nav.title);
-
-            return (
-              <li
-                key={nav.id}
-                className={`desktop-nav-item ${
-                  active === nav.title ? "is-active" : ""
-                }`}
-                onClick={() => setActive(nav.title)}
+        <ul className="hk-nav__links">
+          {navLinks.map((nav) => (
+            <li key={nav.id}>
+              <a
+                href={`#${nav.id}`}
+                className={active === nav.id ? "is-active" : ""}
+                aria-current={active === nav.id ? "true" : undefined}
               >
-                <a href={`#${nav.id}`} className="desktop-nav-link">
-                  <IconComponent className="nav-link-icon" />
-                  {nav.title}
-                </a>
-              </li>
-            );
-          })}
+                {nav.title}
+              </a>
+            </li>
+          ))}
         </ul>
 
-        <div className="mobile-nav">
-          <button
-            type="button"
-            className="mobile-menu-button"
-            aria-label={
-              toggle ? "Close navigation menu" : "Open navigation menu"
-            }
-            aria-expanded={toggle}
-            onClick={() => setToggle(!toggle)}
-          >
-            <img
-              src={toggle ? close : menu}
-              alt=""
-              className="mobile-menu-icon"
-            />
-          </button>
+        <a href="#contact" className="hk-btn hk-btn--primary hk-nav__cta">
+          Get Haki
+        </a>
 
-          <div
-            className={`mobile-menu-panel ${
-              toggle ? "is-open" : ""
-            }`}
-          >
-            <ul className="mobile-nav-list">
-              {navLinks.map((nav) => {
-                const IconComponent = getNavIcon(nav.title);
+        <button
+          type="button"
+          className="hk-nav__toggle"
+          aria-expanded={open}
+          aria-controls="hk-nav-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <HiX /> : <HiOutlineMenuAlt4 />}
+        </button>
+      </nav>
 
-                return (
-                  <li
-                    key={nav.id}
-                    className={`mobile-nav-item ${
-                      active === nav.title ? "is-active" : ""
-                    }`}
-                    onClick={() => {
-                      setToggle(false);
-                      setActive(nav.title);
-                    }}
-                  >
-                    <a
-                      href={`#${nav.id}`}
-                      className="mobile-nav-link"
-                    >
-                      <IconComponent className="nav-link-icon" />
-                      {nav.title}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
+      <div id="hk-nav-menu" className={`hk-nav__menu ${open ? "is-open" : ""}`}>
+        <ul>
+          {navLinks.map((nav) => (
+            <li key={nav.id}>
+              <a href={`#${nav.id}`} onClick={() => setOpen(false)}>
+                {nav.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a
+          href="#contact"
+          className="hk-btn hk-btn--primary"
+          onClick={() => setOpen(false)}
+        >
+          Get Haki
+        </a>
       </div>
-    </motion.nav>
+    </header>
   );
 };
 

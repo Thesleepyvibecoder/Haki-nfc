@@ -9,8 +9,8 @@ import Feedbacks from "./Feedbacks";
 import Contact from "./Contact";
 import CanvasLoader from "./Loader";
 import ScrollToTop from "./ScrollToTop";
-import CTAButtons from "./CTAButtons";
-import Greeting from "./Greeting";
+import Products from "./Products";
+import MobileBar from "./MobileBar";
 
 
 export {
@@ -28,6 +28,6 @@ export {
   ComputersCanvas,
   StarsCanvas,
   ScrollToTop,
-  CTAButtons,
-  Greeting,
+  Products,
+  MobileBar,
 };

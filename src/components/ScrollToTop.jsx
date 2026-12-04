@@ -42,7 +42,7 @@ const ScrollToTop = () => {
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.5 }}
-          className='fixed bottom-10 right-10 z-50 cursor-pointer flex justify-center items-center group'
+          className='hk-hide-mobile fixed bottom-10 right-10 z-50 cursor-pointer flex justify-center items-center group'
           onClick={scrollToTop}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
